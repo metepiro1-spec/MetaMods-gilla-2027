@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MetaMods</title>
+<style>
+:root{color-scheme:dark;--bg:#090b14;--panel:#14182a;--purple:#9b6cff;--cyan:#55e6ef;--muted:#a8aec5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#25204b 0,transparent 35%),var(--bg);color:#f5f4ff;font:16px system-ui,Arial,sans-serif}
+header{padding:30px 20px;text-align:center;border-bottom:1px solid #29243f}h1{margin:0;color:#c5a5ff;font-size:clamp(34px,8vw,54px);letter-spacing:2px}header p{color:var(--muted);margin:8px}
+main{width:min(920px,92%);margin:24px auto}.panel{background:linear-gradient(145deg,#191d33,#101322);border:1px solid #34304e;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 12px 35px #0005}
+h2{margin:0 0 14px;color:#d6c4ff;font-size:21px}.muted{color:var(--muted)}button,select{border:1px solid #7051a9;border-radius:11px;background:#292044;color:white;padding:11px 15px;font:inherit;cursor:pointer;margin:5px 5px 5px 0}button:hover{background:#493276}.stage{height:220px;border-radius:15px;background:radial-gradient(circle,#29244e,#0b1020 70%);display:grid;place-items:center;position:relative;overflow:hidden}.monster{font-size:100px;filter:drop-shadow(0 0 18px #a56cff);transition:.3s}.flame{position:absolute;bottom:12px;font-size:35px;display:none}.shadow{position:absolute;width:90px;height:30px;border-radius:50%;background:#000;filter:blur(12px);bottom:24px;display:none}.crystal{font-size:28px;color:#80f5ff;font-weight:700}.tag{display:inline-block;background:#292044;border:1px solid #4b3b71;border-radius:20px;padding:5px 10px;color:#cbb8ff;font-size:13px}
+footer{text-align:center;color:#7f849d;padding:22px;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>METAMODS</h1><p>Fantastik canavarlar ve görsel oyun demoları</p><span class="tag">Bağımsız web demosu</span></header>
+<main>
+<section class="panel"><h2>Canavara Dönüş</h2><p class="muted">Dönüşüm efektlerini bu sayfada deneyebilirsin. Bu demo herhangi bir oyuna bağlanmaz.</p>
+<div class="stage" id="stage"><div class="monster" id="monster">👾</div><div class="flame" id="flame">🔥 🔥 🔥</div><div class="shadow" id="shadow"></div></div>
+<button onclick="transform()">Canavara dönüş</button><button onclick="resetMonster()">Normale dön</button><button onclick="toggleFlame()">Alev efekti</button><button onclick="toggleShadow()">Gölge efekti</button>
+</section>
+<section class="panel"><h2>Canavar koleksiyonu</h2><p class="muted">Bir karakter seçerek demo görünümünü değiştir.</p>
+<button onclick="choose('👾')">MetaCanavar</button><button onclick="choose('🔥')">AlevCanavarı</button><button onclick="choose('🌑')">GölgeCanavarı</button><button onclick="choose('💎')">KristalBekçisi</button>
+</section>
+<section class="panel"><h2>Demo sahnesi</h2><label for="place">Karakter konumu: </label><select id="place" onchange="moveMonster()"><option value="center">Merkez</option><option value="left">Sol</option><option value="right">Sağ</option><option value="back">Arka plan</option></select>
+<p class="muted">Konum seçimi yalnızca bu sayfadaki görseli hareket ettirir.</p>
+</section>
+<section class="panel"><h2>Kristal sayacı</h2><div class="crystal">💎 <span id="count">0</span></div><p class="muted">Demo sayacıdır; herhangi bir oyunda para veya eşya sağlamaz.</p><button onclick="addCrystal()">+1 kristal</button><button onclick="resetCount()">Sıfırla</button>
+</section>
+</main>
+<footer>MetaMods — yalnızca görsel web demosu. Gerçek oyunlarla bağlantısı yoktur.</footer>
+<script>
+let count=0;
+function transform(){document.getElementById('monster').textContent='👹';}
+function resetMonster(){document.getElementById('monster').textContent='👾';document.getElementById('flame').style.display='none';document.getElementById('shadow').style.display='none'}
+function toggleFlame(){let e=document.getElementById('flame');e.style.display=e.style.display==='block'?'none':'block'}
+function toggleShadow(){let e=document.getElementById('shadow');e.style.display=e.style.display==='block'?'none':'block'}
+function choose(e){document.getElementById('monster').textContent=e}
+function moveMonster(){let m=document.getElementById('monster'),p=document.getElementById('place').value;m.style.transform=p==='left'?'translateX(-110px)':p==='right'?'translateX(110px)':p==='back'?'translateY(-45px) scale(.65)':'none'}
+function addCrystal(){count=Math.min(100,count+1);document.getElementById('count').textContent=count}
+function resetCount(){count=0;document.getElementById('count').textContent=count}
+</script>
+</body></html>
